@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChatPDF Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ChatPDF Bot</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <label>Upload PDF:</label>
+            <input type="file" name="pdf_file" required><br><br>
+            <label>Ask a Question:</label>
+            <input type="text" name="question" placeholder="Type your question..." required><br><br>
+            <button type="submit">Get Answer</button>
+        </form>
+
+        {% if error %}
+        <div class="error" style="color: red; margin-top: 20px;">
+            <h3>Error:</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+        {% if answer %}
+        <div class="answer">
+            <h3>Answer:</h3>
+            <p>{{ answer }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
